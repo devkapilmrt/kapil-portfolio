@@ -8,7 +8,7 @@ export const siteConfig = {
   name: personalInfo.name,
   title: `${personalInfo.name} — ${personalInfo.title}`,
   description:
-    'Frontend Developer specializing in React.js, JavaScript (ES6+) and TypeScript, building responsive enterprise ERP and web applications.',
+    'Software Engineer specializing in React.js, JavaScript (ES6+) and TypeScript, building responsive enterprise ERP and web applications.',
   author: personalInfo.name,
   locale: 'en_IN',
   canonicalUrl: personalInfo.portfolioUrl,
@@ -22,7 +22,8 @@ export const siteConfig = {
   },
   keywords: [
     'Kapil Kumar',
-    'frontend developer',
+    'software engineer',
+    'frontend development',
     'React developer',
     'React.js',
     'JavaScript',

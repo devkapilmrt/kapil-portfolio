@@ -42,7 +42,7 @@ export const personalInfo: PersonalInfo = {
   name: 'Kapil Kumar',
   firstName: 'Kapil',
   initials: 'KK',
-  title: 'Frontend Developer (React.js)',
+  title: 'Software Engineer',
   currentCompany: 'Edunext Technologies',
   currentProject: 'Total School Management (TSM)',
   currentProjectShort: 'Total School Management',
@@ -56,7 +56,7 @@ export const personalInfo: PersonalInfo = {
   profileImage: '/images/profile.jpg',
   portfolioUrl: 'https://dev-kapil-portfolio.vercel.app/',
   summary: {
-    lead: 'Frontend Developer specializing in React.js, JavaScript (ES6+), and TypeScript with hands-on experience building and maintaining responsive, enterprise-level ERP and web applications.',
+    lead: 'Software Engineer specializing in React.js, JavaScript (ES6+), and TypeScript with hands-on experience building and maintaining responsive, enterprise-level ERP and web applications.',
     paragraphs: [
       'Skilled in reusable component architecture, state management with Redux and React Query, REST API integration using Axios, and systematic debugging.',
       'Experienced in translating complex business workflows into clean, maintainable user interfaces in collaboration with backend teams.',

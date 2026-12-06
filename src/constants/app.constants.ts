@@ -5,8 +5,8 @@ export const APP = {
   loaderDurationMs: 1150,
   loaderReducedMotionDurationMs: 320,
   copyFeedbackDurationMs: 2000,
-  sectionScrollRetryMs: 60,
-  sectionScrollRetries: 14,
+  sectionScrollRetryMs: 80,
+  sectionScrollRetries: 24,
 } as const;
 
 export const BREAKPOINTS = {

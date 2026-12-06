@@ -1,8 +1,8 @@
-import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLocation, useOutlet } from 'react-router-dom';
 import { APP } from '@/constants/app.constants';
-import { primaryNavigation, routeMeta } from '@/config';
+import { primaryNavigation, routeMeta, routePaths } from '@/config';
 import { pageTransition } from '@/animations/variants';
 import { prefersReducedMotion } from '@/lib/utils';
 import { Background } from '@/components/layout/Background';
@@ -27,7 +27,9 @@ export function RootLayout() {
   const location = useLocation();
   const outlet = useOutlet();
   const reduce = useReducedMotion();
-  const [loading, setLoading] = useState(shouldShowIntro);
+  const [loading, setLoading] = useState(
+    () => shouldShowIntro() && window.location.pathname === routePaths.home,
+  );
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const finishLoading = useCallback(() => {
@@ -68,6 +70,7 @@ export function RootLayout() {
       <ScrollProgress />
       <CustomCursor />
       <ScrollManager />
+      <RouteFocus />
       <RouteAnnouncer />
 
       <div className="relative z-10 flex min-h-screen flex-col">
@@ -77,6 +80,7 @@ export function RootLayout() {
           <motion.main
             key={location.pathname}
             id="main"
+            tabIndex={-1}
             className="flex-1 outline-none"
             initial={reduce ? { opacity: 1 } : pageTransition.initial}
             animate={reduce ? { opacity: 1 } : pageTransition.animate}
@@ -139,6 +143,25 @@ function ScrollManager() {
       window.clearTimeout(timer);
     };
   }, [hash, pathname]);
+
+  return null;
+}
+
+/** Moves focus to the main landmark after client-side navigation, without stealing it on load. */
+function RouteFocus() {
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+
+    const timer = window.setTimeout(() => {
+      document.getElementById('main')?.focus({ preventScroll: true });
+    }, 360);
+
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
   return null;
 }

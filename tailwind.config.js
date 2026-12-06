@@ -1,4 +1,8 @@
 /** @type {import('tailwindcss').Config} */
+const opacity = Object.fromEntries(
+  Array.from({ length: 101 }, (_, value) => [value, String(value / 100)]),
+);
+
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   darkMode: ['class', '[data-theme="dark"]'],
@@ -74,6 +78,7 @@ export default {
         out: 'var(--ease-out)',
         'in-out': 'var(--ease-in-out)',
       },
+      opacity,
       keyframes: {
         marquee: {
           from: { transform: 'translateX(0)' },

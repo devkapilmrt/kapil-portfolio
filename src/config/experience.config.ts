@@ -32,7 +32,7 @@ export const experiences: ExperienceEntry[] = [
     id: 'edunext',
     company: 'Edunext Technologies',
     location: 'Noida, India',
-    role: 'Frontend Developer (React.js)',
+    role: 'Software Engineer',
     period: 'January 2026 – Present',
     status: 'current',
     summary:
@@ -114,3 +114,81 @@ export const tsmModules: TsmModule[] = [
 
 /** Related TSM projects named in the verified professional experience. */
 export const tsmProjects = ['Student Dashboard', 'My Cafeteria', 'MoveNext'] as const;
+
+export interface RoleGroup {
+  id: string;
+  title: string;
+  caption: string;
+  icon: string;
+  items: string[];
+}
+
+/**
+ * How the frontend role breaks down. Every item is grounded in the verified
+ * responsibilities above; nothing here is a separate achievement.
+ */
+export const roleGroups: RoleGroup[] = [
+  {
+    id: 'build',
+    title: 'Build the interface',
+    caption: 'React at product scale',
+    icon: 'code',
+    items: [
+      'Responsive UI screens',
+      'Reusable component architecture',
+      'Forms and client-side validations',
+      'Data tables, filters, modals and dynamic dropdowns',
+    ],
+  },
+  {
+    id: 'connect',
+    title: 'Connect the data',
+    caption: 'APIs and async state',
+    icon: 'network',
+    items: [
+      'REST API integration',
+      'Axios for API requests',
+      'Redux for client state',
+      'React Query for server state',
+    ],
+  },
+  {
+    id: 'harden',
+    title: 'Keep quality high',
+    caption: 'Details that hold up',
+    icon: 'shield',
+    items: [
+      'Systematic debugging',
+      'Frontend issue resolution',
+      'API requirement collaboration',
+      'Reliable data synchronization',
+    ],
+  },
+  {
+    id: 'collaborate',
+    title: 'Work with people',
+    caption: 'Product over pixels',
+    icon: 'users',
+    items: [
+      'Translate business workflows into UI',
+      'Collaborate with backend developers',
+      'Support operational workflows',
+      'Contribute to team-built products',
+    ],
+  },
+];
+
+export interface FrontendLayer {
+  id: string;
+  label: string;
+  detail: string;
+}
+
+/** A simplified, illustrative view of the frontend stack — not proprietary code. */
+export const frontendLayers: FrontendLayer[] = [
+  { id: 'interface', label: 'Interface', detail: 'Responsive screens · reusable components · forms' },
+  { id: 'state', label: 'State', detail: 'Redux · React Query · client and server data' },
+  { id: 'data', label: 'Data', detail: 'REST APIs · Axios' },
+  { id: 'collaboration', label: 'Collaboration', detail: 'API requirements · debugging · backend teams' },
+];
+

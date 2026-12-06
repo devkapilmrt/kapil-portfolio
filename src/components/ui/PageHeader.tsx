@@ -2,15 +2,17 @@ import type { ReactNode } from 'react';
 import type { RouteMeta } from '@/config/routes.config';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
+import { cn } from '@/lib/utils';
 
 interface PageHeaderProps {
   meta: RouteMeta;
   title?: string;
   description?: string;
   aside?: ReactNode;
+  titleClassName?: string;
 }
 
-export function PageHeader({ meta, title, description, aside }: PageHeaderProps) {
+export function PageHeader({ meta, title, description, aside, titleClassName }: PageHeaderProps) {
   return (
     <header className="relative overflow-hidden pb-12 pt-32 sm:pt-40 lg:pb-16">
       <Container>
@@ -25,7 +27,12 @@ export function PageHeader({ meta, title, description, aside }: PageHeaderProps)
         <div className="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
           <div>
             <Reveal delay={0.06}>
-              <h1 className="max-w-[13ch] font-display text-[clamp(2.8rem,7.5vw,6rem)] font-medium leading-[0.96] tracking-[-0.05em] text-foreground">
+              <h1
+                className={cn(
+                  'font-display text-[clamp(2.8rem,7.5vw,6rem)] font-medium leading-[0.96] tracking-[-0.05em] text-foreground',
+                  titleClassName ?? 'max-w-[15ch]',
+                )}
+              >
                 {title ?? meta.label}
               </h1>
             </Reveal>

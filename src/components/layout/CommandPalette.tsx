@@ -11,7 +11,6 @@ import {
   ArrowUp,
   ArrowUpRight,
   BriefcaseBusiness,
-  Building2,
   FileDown,
   FolderKanban,
   Github,

@@ -16,7 +16,7 @@ export interface SectionIntro {
 
 /** Display titles for dedicated page headers. */
 export const pageTitles = {
-  about: 'A frontend developer who cares how it works.',
+  about: 'A software engineer who cares how it works.',
   experience: "Where I've worked.",
   projects: 'Work outside the enterprise.',
   contact: "Let's talk.",
@@ -25,7 +25,7 @@ export const pageTitles = {
 /** Copy specific to the homepage. Facts still come from the data config files. */
 export const homeContent = {
   hero: {
-    eyebrow: 'Frontend Developer (React.js)',
+    eyebrow: 'Software Engineer · React.js',
     status: personalInfo.location,
     headline: [
       [
@@ -107,7 +107,7 @@ export const homeContent = {
 
 export const aboutPageContent = {
   profileLabel: 'Profile',
-  profileTitle: 'A frontend developer who cares how it works.',
+  profileTitle: 'A software engineer who cares how it works.',
   skills: {
     index: '02',
     label: 'Toolkit',

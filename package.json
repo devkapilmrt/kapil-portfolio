@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Portfolio for Kapil Kumar — Frontend Developer (React.js).",
+  "description": "Portfolio for Kapil Kumar — Software Engineer (React.js).",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

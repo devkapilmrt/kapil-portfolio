@@ -6,6 +6,7 @@ import { personalInfo, primaryNavigation, routePaths } from '@/config';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { cn, scrollToTop } from '@/lib/utils';
 import { EASE } from '@/animations/variants';
 
@@ -18,11 +19,16 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useFocusTrap(menuRef, menuOpen, closeMenu);
   useLockBodyScroll(menuOpen);
+
+  useEffect(() => {
+    if (isDesktop) setMenuOpen(false);
+  }, [isDesktop]);
 
   useEffect(() => {
     let frame = 0;
@@ -248,15 +254,17 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
                 </a>
 
                 <div className="flex items-center justify-center gap-2.5">
-                  <SocialButton href={personalInfo.socials[0].url} label="GitHub">
-                    <Github size={15} />
-                  </SocialButton>
-                  <SocialButton href={personalInfo.socials[1].url} label="LinkedIn">
-                    <Linkedin size={15} />
-                  </SocialButton>
-                  <SocialButton href={personalInfo.socials[2].url} label="Portfolio">
-                    <Globe size={15} />
-                  </SocialButton>
+                  {personalInfo.socials.map((social) => (
+                    <SocialButton key={social.id} href={social.url} label={social.label}>
+                      {social.id === 'github' ? (
+                        <Github size={15} />
+                      ) : social.id === 'linkedin' ? (
+                        <Linkedin size={15} />
+                      ) : (
+                        <Globe size={15} />
+                      )}
+                    </SocialButton>
+                  ))}
                 </div>
 
                 <p className="text-center font-mono text-[9px] uppercase tracking-[0.18em] text-subtle">

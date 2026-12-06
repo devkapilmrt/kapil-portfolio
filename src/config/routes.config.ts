@@ -27,11 +27,11 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
     id: 'home',
     path: routePaths.home,
     label: 'Home',
-    title: 'Kapil Kumar — Frontend Developer (React.js)',
+    title: 'Kapil Kumar — Software Engineer',
     description:
-      'Kapil Kumar is a Frontend Developer specializing in React.js, JavaScript (ES6+) and TypeScript, building responsive enterprise ERP and web applications.',
+      'Kapil Kumar is a Software Engineer specializing in React.js, JavaScript (ES6+) and TypeScript, building responsive enterprise ERP and web applications.',
     index: '00',
-    eyebrow: 'Frontend Developer',
+    eyebrow: 'Software Engineer',
   },
   about: {
     id: 'about',
@@ -69,7 +69,7 @@ export const routeMeta: Record<RouteId, RouteMeta> = {
     label: 'Contact',
     title: 'Contact — Kapil Kumar',
     description:
-      'Contact Kapil Kumar, Frontend Developer (React.js), by email or phone. Based in Noida, India.',
+      'Contact Kapil Kumar, Software Engineer, by email or phone. Based in Noida, India.',
     index: '04',
     eyebrow: 'Contact',
   },
