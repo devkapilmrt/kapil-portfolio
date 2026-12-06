@@ -1,0 +1,57 @@
+/* ------------------------------------------------------------------ */
+/* Non-color design tokens                                            */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Typography */
+  --font-display: 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radius scale */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-glow: 0 0 40px -12px rgba(139, 92, 246, 0.55);
+  --shadow-glow-lg: 0 0 80px -20px rgba(139, 92, 246, 0.65);
+  --shadow-card: 0 24px 80px -32px rgba(0, 0, 0, 0.9);
+  --shadow-inner-line: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+
+  /* Layout */
+  --container-wide: 1180px;
+  --container-nav: 1120px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Stacking */
+  --z-nav: 50;
+  --z-mobile-menu: 60;
+  --z-progress: 90;
+  --z-cursor: 120;
+  --z-palette: 150;
+  --z-loader: 200;
+  --z-skip-link: 250;
+}

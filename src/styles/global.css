@@ -1,0 +1,320 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base                                                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    position: relative;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    background-color: rgb(var(--color-background));
+  }
+
+  body {
+    background-color: rgb(var(--color-background));
+    color: rgb(var(--color-text-secondary));
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01' on, 'cv01' on;
+    overflow-x: hidden;
+    min-height: 100vh;
+    transition:
+      background-color var(--duration-base) var(--ease-out-expo),
+      color var(--duration-base) var(--ease-out-expo);
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--scrollbar-thumb-start), var(--scrollbar-thumb-end));
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      var(--scrollbar-thumb-hover-start),
+      var(--scrollbar-thumb-hover-end)
+    );
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components / utilities                                             */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-wide {
+    @apply mx-auto w-full px-5 sm:px-8;
+    max-width: var(--container-wide);
+  }
+
+  .section-shell {
+    @apply relative scroll-mt-24 py-20 sm:py-28 lg:py-32;
+  }
+
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--glass-shadow);
+    transition:
+      background-color var(--duration-base) var(--ease-out-expo),
+      border-color var(--duration-base) var(--ease-out-expo);
+  }
+
+  .glass-strong {
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border-strong);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: var(--glass-shadow-strong);
+    transition:
+      background-color var(--duration-base) var(--ease-out-expo),
+      border-color var(--duration-base) var(--ease-out-expo);
+  }
+
+  .text-gradient {
+    background-image: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-warm {
+    background-image: var(--gradient-text-warm);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.28em];
+    color: rgb(var(--color-accent));
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-gradient-to-r from-violet-400/80 to-transparent;
+  }
+
+  .section-title {
+    @apply font-display text-4xl font-semibold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[3.4rem];
+    color: rgb(var(--color-text-primary));
+  }
+
+  .section-copy {
+    @apply max-w-2xl text-[15px] leading-relaxed sm:text-base;
+    color: rgb(var(--color-text-secondary));
+  }
+
+  .divider-glow {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--divider-violet) 20%,
+      var(--divider-aqua) 50%,
+      var(--divider-violet) 80%,
+      transparent
+    );
+    mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+  }
+
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 400ms ease;
+    background: radial-gradient(
+      520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      var(--spotlight-color),
+      transparent 42%
+    );
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 75%);
+  }
+
+  .grid-bg-fine {
+    background-image:
+      linear-gradient(to right, var(--grid-line-fine) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line-fine) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    opacity: var(--noise-opacity);
+    mix-blend-mode: soft-light;
+  }
+
+  .aurora-blob {
+    position: absolute;
+    border-radius: var(--radius-pill);
+    filter: blur(90px);
+    will-change: transform, opacity;
+  }
+
+  .aurora-violet {
+    background-color: var(--aurora-violet);
+  }
+
+  .aurora-blue {
+    background-color: var(--aurora-blue);
+  }
+
+  .aurora-fuchsia {
+    background-color: var(--aurora-fuchsia);
+  }
+
+  .ambient-bg {
+    background: var(--ambient-bg);
+  }
+
+  .vignette {
+    background: var(--vignette);
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(180deg, black 55%, transparent);
+    -webkit-mask-image: linear-gradient(180deg, black 55%, transparent);
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .animate-pause {
+    animation-play-state: paused;
+  }
+
+  .theme-surface {
+    background-color: rgb(var(--color-surface));
+    border-color: rgb(var(--color-line) / 0.1);
+    color: rgb(var(--color-text-primary));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Custom cursor                                                      */
+/* ------------------------------------------------------------------ */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role='button'] {
+    cursor: none;
+  }
+
+  body.custom-cursor-active input,
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active select {
+    cursor: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Accessibility / motion preferences                                  */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .aurora-blob,
+  .noise-overlay {
+    animation: none !important;
+  }
+}

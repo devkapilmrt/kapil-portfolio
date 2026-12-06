@@ -1,0 +1,203 @@
+/* ------------------------------------------------------------------ */
+/* Semantic color themes                                              */
+/* Values are space-separated RGB channels for Tailwind alpha support. */
+/* ------------------------------------------------------------------ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-background: 4 4 7;
+  --color-background-soft: 7 7 13;
+  --color-surface: 13 13 24;
+  --color-surface-raised: 20 20 34;
+  --color-surface-subtle: 10 10 19;
+
+  --color-text-primary: 244 242 255;
+  --color-text-secondary: 212 212 216;
+  --color-text-muted: 161 161 181;
+  --color-text-subtle: 113 113 122;
+
+  --color-line: 255 255 255;
+  --color-line-strong: 255 255 255;
+
+  --color-accent: 167 139 250;
+  --color-accent-strong: 139 92 246;
+  --color-accent-soft: 196 181 253;
+  --color-accent-contrast: 255 255 255;
+
+  --color-aqua: 103 232 249;
+  --color-aqua-strong: 34 211 238;
+  --color-positive: 110 231 183;
+  --color-warning: 252 211 77;
+  --color-danger: 251 113 133;
+
+  --color-overlay: 4 4 7;
+  --color-on-image: 255 255 255;
+
+  --color-syntax-keyword: 196 181 253;
+  --color-syntax-property: 103 232 249;
+  --color-syntax-string: 110 231 183;
+  --color-syntax-punctuation: 161 161 170;
+  --color-syntax-comment: 113 113 122;
+
+  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  --glass-bg-strong: linear-gradient(180deg, rgba(18, 18, 31, 0.9), rgba(9, 9, 16, 0.82));
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-strong: rgba(255, 255, 255, 0.14);
+  --glass-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 24px 70px -40px rgba(0, 0, 0, 0.9);
+  --glass-shadow-strong: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 30px 90px -40px rgba(0, 0, 0, 0.95);
+
+  --gradient-text: linear-gradient(100deg, #ddd6fe 0%, #a78bfa 26%, #818cf8 54%, #67e8f9 100%);
+  --gradient-text-warm: linear-gradient(100deg, #f5d0fe 0%, #c084fc 40%, #818cf8 100%);
+
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --grid-line-fine: rgba(255, 255, 255, 0.03);
+  --spotlight-color: rgba(139, 92, 246, 0.13);
+  --divider-violet: rgba(139, 92, 246, 0.35);
+  --divider-aqua: rgba(103, 232, 249, 0.4);
+
+  --selection-bg: rgba(139, 92, 246, 0.35);
+  --selection-text: #ffffff;
+  --focus-ring: rgba(167, 139, 250, 0.9);
+  --scrollbar-track: #07070d;
+  --scrollbar-thumb-start: #4c1d95;
+  --scrollbar-thumb-end: #1e1b4b;
+  --scrollbar-thumb-hover-start: #7c3aed;
+  --scrollbar-thumb-hover-end: #312e81;
+  --noise-opacity: 0.035;
+
+  --ambient-bg: radial-gradient(ellipse 60% 50% at 18% 8%, rgba(139, 92, 246, 0.16), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 88% 18%, rgba(79, 124, 255, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(168, 85, 247, 0.08), transparent 65%);
+  --vignette: radial-gradient(ellipse at center, transparent 38%, #040407 100%);
+
+  --aurora-violet: rgba(124, 58, 237, 0.2);
+  --aurora-blue: rgba(37, 99, 235, 0.15);
+  --aurora-fuchsia: rgba(192, 38, 211, 0.1);
+
+  --particle-violet: 167, 139, 250;
+  --particle-aqua: 103, 232, 249;
+  --particle-link: 139, 92, 246;
+
+  --cursor-dot: #ffffff;
+  --cursor-ring-bg: rgba(139, 92, 246, 0.055);
+  --cursor-ring-border: rgba(167, 139, 250, 0.45);
+  --cursor-label-bg: rgba(10, 10, 20, 0.78);
+  --cursor-label-border: rgba(196, 181, 253, 0.7);
+  --cursor-label-text: #ede9fe;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-background: 246 247 251;
+  --color-background-soft: 255 255 255;
+  --color-surface: 255 255 255;
+  --color-surface-raised: 255 255 255;
+  --color-surface-subtle: 241 245 249;
+
+  --color-text-primary: 15 23 42;
+  --color-text-secondary: 51 65 85;
+  --color-text-muted: 100 116 139;
+  --color-text-subtle: 148 163 184;
+
+  --color-line: 15 23 42;
+  --color-line-strong: 15 23 42;
+
+  --color-accent: 109 40 217;
+  --color-accent-strong: 124 58 237;
+  --color-accent-soft: 91 33 182;
+  --color-accent-contrast: 255 255 255;
+
+  --color-aqua: 14 116 144;
+  --color-aqua-strong: 8 145 178;
+  --color-positive: 4 120 87;
+  --color-warning: 180 83 9;
+  --color-danger: 190 18 60;
+
+  --color-overlay: 15 23 42;
+  --color-on-image: 255 255 255;
+
+  --color-syntax-keyword: 109 40 217;
+  --color-syntax-property: 14 116 144;
+  --color-syntax-string: 4 120 87;
+  --color-syntax-punctuation: 100 116 139;
+  --color-syntax-comment: 148 163 184;
+
+  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.68));
+  --glass-bg-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.9));
+  --glass-border: rgba(15, 23, 42, 0.1);
+  --glass-border-strong: rgba(15, 23, 42, 0.14);
+  --glass-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.7), 0 20px 50px -30px rgba(15, 23, 42, 0.35);
+  --glass-shadow-strong: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 24px 60px -28px rgba(15, 23, 42, 0.4);
+
+  --gradient-text: linear-gradient(100deg, #5b21b6 0%, #7c3aed 30%, #4f46e5 60%, #0e7490 100%);
+  --gradient-text-warm: linear-gradient(100deg, #86198f 0%, #7c3aed 45%, #4f46e5 100%);
+
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --grid-line-fine: rgba(15, 23, 42, 0.045);
+  --spotlight-color: rgba(109, 40, 217, 0.09);
+  --divider-violet: rgba(109, 40, 217, 0.3);
+  --divider-aqua: rgba(14, 116, 144, 0.28);
+
+  --selection-bg: rgba(139, 92, 246, 0.2);
+  --selection-text: #1e1b4b;
+  --focus-ring: rgba(109, 40, 217, 0.7);
+  --scrollbar-track: #eef1f7;
+  --scrollbar-thumb-start: #c4b5fd;
+  --scrollbar-thumb-end: #a5b4fc;
+  --scrollbar-thumb-hover-start: #a78bfa;
+  --scrollbar-thumb-hover-end: #818cf8;
+  --noise-opacity: 0.02;
+
+  --ambient-bg: radial-gradient(ellipse 60% 50% at 18% 8%, rgba(139, 92, 246, 0.12), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 88% 18%, rgba(79, 124, 255, 0.09), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(168, 85, 247, 0.06), transparent 65%);
+  --vignette: radial-gradient(ellipse at center, transparent 42%, #f6f7fb 100%);
+
+  --aurora-violet: rgba(139, 92, 246, 0.16);
+  --aurora-blue: rgba(59, 130, 246, 0.12);
+  --aurora-fuchsia: rgba(192, 38, 211, 0.08);
+
+  --particle-violet: 109, 40, 217;
+  --particle-aqua: 14, 116, 144;
+  --particle-link: 109, 40, 217;
+
+  --cursor-dot: #0f172a;
+  --cursor-ring-bg: rgba(109, 40, 217, 0.06);
+  --cursor-ring-border: rgba(109, 40, 217, 0.35);
+  --cursor-label-bg: rgba(15, 23, 42, 0.85);
+  --cursor-label-border: rgba(196, 181, 253, 0.75);
+  --cursor-label-text: #f8fafc;
+}
+
+/* Safety net for accent text used inside gradients or decorative chips. */
+[data-theme='light'] .text-violet-200,
+[data-theme='light'] .text-violet-300 {
+  color: rgb(var(--color-accent));
+}
+
+[data-theme='light'] .text-violet-400 {
+  color: rgb(var(--color-accent-strong));
+}
+
+[data-theme='light'] .text-cyan-200,
+[data-theme='light'] .text-cyan-300 {
+  color: rgb(var(--color-aqua));
+}
+
+[data-theme='light'] .text-emerald-200,
+[data-theme='light'] .text-emerald-300 {
+  color: rgb(var(--color-positive));
+}
+
+[data-theme='light'] .text-amber-200,
+[data-theme='light'] .text-amber-300 {
+  color: rgb(var(--color-warning));
+}
+
+[data-theme='light'] .text-rose-200,
+[data-theme='light'] .text-rose-300 {
+  color: rgb(var(--color-danger));
+}

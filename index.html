@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040407" />
+    <meta name="color-scheme" content="dark light" />
+
+    <script>
+      (function () {
+        try {
+          var key = 'kk-portfolio-theme';
+          var stored = window.localStorage.getItem(key);
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f7fb' : '#040407');
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+
+    <title>Kapil Kumar — Frontend Developer (React.js) | Portfolio</title>
+    <meta
+      name="description"
+      content="Kapil Kumar is a Frontend Developer specializing in React.js, JavaScript (ES6+) and TypeScript, building responsive enterprise ERP and web applications."
+    />
+    <meta
+      name="keywords"
+      content="Kapil Kumar, frontend developer, React developer, React.js, JavaScript, TypeScript, enterprise applications, school ERP, Total School Management, portfolio, Edunext Technologies, Revenza Tech"
+    />
+    <meta name="author" content="Kapil Kumar" />
+    <link rel="canonical" href="https://dev-kapil-portfolio.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kapil Kumar — Portfolio" />
+    <meta property="og:title" content="Kapil Kumar — Frontend Developer (React.js)" />
+    <meta
+      property="og:description"
+      content="Frontend Developer specializing in React.js, JavaScript (ES6+) and TypeScript. Building responsive enterprise ERP and web applications."
+    />
+    <meta property="og:url" content="https://dev-kapil-portfolio.vercel.app/" />
+    <meta property="og:image" content="https://dev-kapil-portfolio.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kapil Kumar — Frontend Developer (React.js) portfolio" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kapil Kumar — Frontend Developer (React.js)" />
+    <meta
+      name="twitter:description"
+      content="Frontend Developer specializing in React.js, JavaScript (ES6+) and TypeScript. Building responsive enterprise ERP and web applications."
+    />
+    <meta name="twitter:image" content="https://dev-kapil-portfolio.vercel.app/og.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kapil Kumar",
+        "jobTitle": "Frontend Developer (React.js)",
+        "description": "Frontend Developer specializing in React.js, JavaScript (ES6+) and TypeScript, building responsive enterprise ERP and web applications.",
+        "url": "https://dev-kapil-portfolio.vercel.app/",
+        "email": "mailto:devkapilkumar03@gmail.com",
+        "telephone": "+91-9084660803",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Noida",
+          "addressCountry": "India"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Edunext Technologies"
+        },
+        "sameAs": [
+          "https://github.com/devkapilmrt/",
+          "https://www.linkedin.com/in/devkapilmrt/"
+        ],
+        "knowsAbout": [
+          "React.js",
+          "JavaScript (ES6+)",
+          "TypeScript",
+          "HTML5",
+          "CSS3",
+          "Tailwind CSS",
+          "Bootstrap",
+          "Material UI",
+          "Redux",
+          "React Query",
+          "Node.js",
+          "Express.js",
+          "REST APIs",
+          "MongoDB",
+          "SQL",
+          "PostgreSQL"
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-background text-secondary antialiased">
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui">
+        This portfolio is built with React and requires JavaScript. Please enable it, or reach out on
+        <a href="https://www.linkedin.com/in/devkapilmrt/">LinkedIn</a>.
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
