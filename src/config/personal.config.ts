@@ -52,7 +52,7 @@ export const personalInfo: PersonalInfo = {
   phone: '+91-9084660803',
   phoneHref: 'tel:+919084660803',
   email: 'devkapilkumar03@gmail.com',
-  resumeUrl: '/resume/kapil-kumar-resume.pdf',
+  resumeUrl: '/resume/Kapil_Software_Engineer_Resume.pdf',
   profileImage: '/images/profile.jpg',
   portfolioUrl: 'https://dev-kapil-portfolio.vercel.app/',
   summary: {
