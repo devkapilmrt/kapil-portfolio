@@ -8,9 +8,20 @@ interface Particle {
   vy: number;
   radius: number;
   alpha: number;
-  color: 'violet' | 'cyan';
 }
 
+function readAccentChannels(): [number, number, number] {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim();
+  const [r, g, b] = raw.split(/\s+/).map(Number);
+
+  if ([r, g, b].some((value) => Number.isNaN(value))) {
+    return [255, 138, 91];
+  }
+
+  return [r, g, b];
+}
+
+/** Sparse accent dust. No links, no glow, pauses off-screen and under reduced motion. */
 export function ParticleField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
@@ -28,18 +39,40 @@ export function ParticleField() {
     let raf = 0;
     let running = true;
     let particles: Particle[] = [];
+    let accent = readAccentChannels();
 
     const createParticles = () => {
-      const count = Math.min(48, Math.max(14, Math.floor(width / 34)));
+      const count = Math.min(26, Math.max(10, Math.floor(width / 58)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.16,
-        vy: (Math.random() - 0.5) * 0.16,
-        radius: Math.random() * 1.4 + 0.5,
-        alpha: Math.random() * 0.34 + 0.12,
-        color: Math.random() > 0.55 ? 'cyan' : 'violet',
+        vx: (Math.random() - 0.5) * 0.09,
+        vy: (Math.random() - 0.5) * 0.09,
+        radius: Math.random() * 1.1 + 0.45,
+        alpha: Math.random() * 0.22 + 0.08,
       }));
+    };
+
+    const draw = (animate: boolean) => {
+      ctx.clearRect(0, 0, width, height);
+      const [r, g, b] = accent;
+
+      for (const particle of particles) {
+        if (animate) {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+
+          if (particle.x < -8) particle.x = width + 8;
+          if (particle.x > width + 8) particle.x = -8;
+          if (particle.y < -8) particle.y = height + 8;
+          if (particle.y > height + 8) particle.y = -8;
+        }
+
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${particle.alpha})`;
+        ctx.fill();
+      }
     };
 
     const resize = () => {
@@ -50,49 +83,7 @@ export function ParticleField() {
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       createParticles();
-      if (reduce) draw(false);
-    };
-
-    const draw = (animate: boolean) => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i += 1) {
-        const particle = particles[i];
-
-        if (animate) {
-          particle.x += particle.vx;
-          particle.y += particle.vy;
-
-          if (particle.x < -10) particle.x = width + 10;
-          if (particle.x > width + 10) particle.x = -10;
-          if (particle.y < -10) particle.y = height + 10;
-          if (particle.y > height + 10) particle.y = -10;
-        }
-
-        const color = particle.color === 'cyan' ? '103, 232, 249' : '167, 139, 250';
-        ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${color}, ${particle.alpha})`;
-        ctx.fill();
-
-        if (!animate) continue;
-
-        for (let j = i + 1; j < particles.length; j += 1) {
-          const other = particles[j];
-          const dx = particle.x - other.x;
-          const dy = particle.y - other.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 112) {
-            ctx.beginPath();
-            ctx.moveTo(particle.x, particle.y);
-            ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - distance / 112) * 0.075})`;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
-          }
-        }
-      }
+      draw(false);
     };
 
     const tick = () => {
@@ -103,6 +94,7 @@ export function ParticleField() {
 
     const onVisibility = () => {
       running = !document.hidden;
+
       if (running && !reduce) {
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(tick);
@@ -111,9 +103,15 @@ export function ParticleField() {
       }
     };
 
+    const themeObserver = new MutationObserver(() => {
+      accent = readAccentChannels();
+      draw(false);
+    });
+
     resize();
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', onVisibility);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     if (!reduce) {
       raf = requestAnimationFrame(tick);
@@ -124,6 +122,7 @@ export function ParticleField() {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVisibility);
+      themeObserver.disconnect();
     };
   }, [reduce]);
 

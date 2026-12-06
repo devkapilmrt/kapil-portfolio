@@ -12,12 +12,13 @@ interface RevealProps {
   amount?: number;
 }
 
+/** One shared scroll reveal so every section moves with the same rhythm. */
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 26,
-  duration = 0.72,
+  y = 18,
+  duration = 0.65,
   amount = 0.18,
 }: RevealProps) {
   const reduce = useReducedMotion();
@@ -25,8 +26,8 @@ export function Reveal({
   return (
     <motion.div
       className={cn(className)}
-      initial={reduce ? { opacity: 1 } : { opacity: 0, y, filter: 'blur(8px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={reduce ? { opacity: 1 } : { opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ ...viewportOnce, amount }}
       transition={{ duration, delay, ease: EASE }}
     >

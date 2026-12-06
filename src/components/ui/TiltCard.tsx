@@ -8,27 +8,22 @@ interface TiltCardProps {
   wrapperClassName?: string;
   innerClassName?: string;
   maxTilt?: number;
-  spotlight?: boolean;
 }
 
-/**
- * A subtle 3D tilt with a cursor-following spotlight. Only active for mouse
- * users; resets cleanly when the pointer leaves.
- */
+/** A very small 3D tilt for editorial images; disabled for touch and reduced motion. */
 export function TiltCard({
   children,
   className,
   wrapperClassName,
   innerClassName,
-  maxTilt = 7,
-  spotlight = true,
+  maxTilt = 4,
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
-  const springX = useSpring(rotateX, { stiffness: 170, damping: 16, mass: 0.35 });
-  const springY = useSpring(rotateY, { stiffness: 170, damping: 16, mass: 0.35 });
+  const springX = useSpring(rotateX, { stiffness: 180, damping: 18, mass: 0.35 });
+  const springY = useSpring(rotateY, { stiffness: 180, damping: 18, mass: 0.35 });
 
   const handleMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (reduce || event.pointerType !== 'mouse' || !ref.current) return;
@@ -39,8 +34,6 @@ export function TiltCard({
 
     rotateY.set((px - 0.5) * maxTilt * 2);
     rotateX.set((0.5 - py) * maxTilt * 2);
-    ref.current.style.setProperty('--spot-x', `${px * 100}%`);
-    ref.current.style.setProperty('--spot-y', `${py * 100}%`);
   };
 
   const handleLeave = () => {
@@ -49,17 +42,17 @@ export function TiltCard({
   };
 
   return (
-    <div className={cn('perspective-1000', wrapperClassName)} onPointerMove={handleMove} onPointerLeave={handleLeave}>
+    <div
+      className={cn('[perspective:1100px]', wrapperClassName)}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+    >
       <motion.div
         ref={ref}
-        className={cn('preserve-3d will-change-transform', spotlight && 'spotlight-card', className)}
-        style={{
-          rotateX: springX,
-          rotateY: springY,
-          transformPerspective: 1100,
-        }}
+        className={cn('will-change-transform', className)}
+        style={{ rotateX: springX, rotateY: springY, transformPerspective: 1100 }}
       >
-        <div className={cn('relative z-10 h-full', innerClassName)}>{children}</div>
+        <div className={cn('h-full', innerClassName)}>{children}</div>
       </motion.div>
     </div>
   );

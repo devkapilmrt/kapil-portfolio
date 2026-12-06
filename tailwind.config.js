@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  darkMode: ['class', '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
@@ -25,22 +26,11 @@ export default {
           soft: 'rgb(var(--color-accent-soft) / <alpha-value>)',
           contrast: 'rgb(var(--color-accent-contrast) / <alpha-value>)',
         },
-        aqua: {
-          DEFAULT: 'rgb(var(--color-aqua) / <alpha-value>)',
-          strong: 'rgb(var(--color-aqua-strong) / <alpha-value>)',
-        },
-        positive: 'rgb(var(--color-positive) / <alpha-value>)',
+        success: 'rgb(var(--color-success) / <alpha-value>)',
         warning: 'rgb(var(--color-warning) / <alpha-value>)',
         danger: 'rgb(var(--color-danger) / <alpha-value>)',
         overlay: 'rgb(var(--color-overlay) / <alpha-value>)',
         'on-image': 'rgb(var(--color-on-image) / <alpha-value>)',
-        syntax: {
-          keyword: 'rgb(var(--color-syntax-keyword) / <alpha-value>)',
-          property: 'rgb(var(--color-syntax-property) / <alpha-value>)',
-          string: 'rgb(var(--color-syntax-string) / <alpha-value>)',
-          punctuation: 'rgb(var(--color-syntax-punctuation) / <alpha-value>)',
-          comment: 'rgb(var(--color-syntax-comment) / <alpha-value>)',
-        },
       },
       fontFamily: {
         display: ['var(--font-display)'],
@@ -54,17 +44,16 @@ export default {
         lg: 'var(--radius-lg)',
         xl: 'var(--radius-xl)',
         '2xl': 'var(--radius-2xl)',
-        '3xl': 'var(--radius-3xl)',
         full: 'var(--radius-pill)',
       },
       boxShadow: {
-        glow: 'var(--shadow-glow)',
-        'glow-lg': 'var(--shadow-glow-lg)',
+        soft: 'var(--shadow-soft)',
         card: 'var(--shadow-card)',
-        'inner-line': 'var(--shadow-inner-line)',
+        lift: 'var(--shadow-lift)',
       },
       maxWidth: {
         container: 'var(--container-wide)',
+        reading: 'var(--container-reading)',
         nav: 'var(--container-nav)',
       },
       zIndex: {
@@ -82,42 +71,10 @@ export default {
         slow: 'var(--duration-slow)',
       },
       transitionTimingFunction: {
-        'out-expo': 'var(--ease-out-expo)',
-      },
-      backgroundImage: {
-        'radial-violet': 'radial-gradient(circle at center, rgba(139,92,246,0.25), transparent 65%)',
-        'radial-azure': 'radial-gradient(circle at center, rgba(79,124,255,0.2), transparent 65%)',
+        out: 'var(--ease-out)',
+        'in-out': 'var(--ease-in-out)',
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-14px)' },
-        },
-        'float-soft': {
-          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-          '50%': { transform: 'translateY(-8px) rotate(1deg)' },
-        },
-        'spin-slow': {
-          from: { transform: 'rotate(0deg)' },
-          to: { transform: 'rotate(360deg)' },
-        },
-        'spin-reverse': {
-          from: { transform: 'rotate(360deg)' },
-          to: { transform: 'rotate(0deg)' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '200% 0' },
-          '100%': { backgroundPosition: '-200% 0' },
-        },
-        'pulse-glow': {
-          '0%, 100%': { opacity: '0.35', transform: 'scale(1)' },
-          '50%': { opacity: '0.7', transform: 'scale(1.08)' },
-        },
-        aurora: {
-          '0%, 100%': { transform: 'translate3d(0,0,0) scale(1)', opacity: '0.5' },
-          '33%': { transform: 'translate3d(4%, -3%, 0) scale(1.08)', opacity: '0.7' },
-          '66%': { transform: 'translate3d(-3%, 4%, 0) scale(0.96)', opacity: '0.45' },
-        },
         marquee: {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
@@ -126,29 +83,17 @@ export default {
           '0%, 49%': { opacity: '1' },
           '50%, 100%': { opacity: '0' },
         },
-        'scroll-dot': {
-          '0%': { transform: 'translateY(0)', opacity: '0' },
-          '25%': { opacity: '1' },
-          '75%': { opacity: '1' },
-          '100%': { transform: 'translateY(14px)', opacity: '0' },
-        },
-        'dash-flow': {
-          '0%': { strokeDashoffset: '0' },
-          '100%': { strokeDashoffset: '-48' },
+        'scroll-line': {
+          '0%': { transform: 'scaleY(0)', transformOrigin: 'top' },
+          '45%': { transform: 'scaleY(1)', transformOrigin: 'top' },
+          '55%': { transform: 'scaleY(1)', transformOrigin: 'bottom' },
+          '100%': { transform: 'scaleY(0)', transformOrigin: 'bottom' },
         },
       },
       animation: {
-        float: 'float 7s ease-in-out infinite',
-        'float-soft': 'float-soft 9s ease-in-out infinite',
-        'spin-slow': 'spin-slow 24s linear infinite',
-        'spin-reverse': 'spin-reverse 18s linear infinite',
-        shimmer: 'shimmer 3.5s linear infinite',
-        'pulse-glow': 'pulse-glow 6s ease-in-out infinite',
-        aurora: 'aurora 18s ease-in-out infinite',
-        marquee: 'marquee 32s linear infinite',
+        marquee: 'marquee 42s linear infinite',
         caret: 'caret 1.1s step-end infinite',
-        'scroll-dot': 'scroll-dot 1.8s ease-in-out infinite',
-        'dash-flow': 'dash-flow 2.4s linear infinite',
+        'scroll-line': 'scroll-line 2.4s var(--ease-in-out) infinite',
       },
     },
   },

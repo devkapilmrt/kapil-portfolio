@@ -21,7 +21,6 @@ export interface ExperienceEntry {
   note?: string;
   stack: string[];
   monogram: string;
-  accent: string;
 }
 
 /**
@@ -56,7 +55,6 @@ export const experiences: ExperienceEntry[] = [
     projects: ['Student Dashboard', 'My Cafeteria', 'MoveNext'],
     stack: ['React.js', 'JavaScript', 'Redux', 'React Query', 'REST APIs', 'Axios'],
     monogram: 'ET',
-    accent: 'from-violet-500 to-indigo-500',
     note: 'Team-built enterprise platform. Company source code, internal APIs and live URLs are private.',
   },
   {
@@ -91,7 +89,6 @@ export const experiences: ExperienceEntry[] = [
     ],
     stack: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'REST APIs'],
     monogram: 'RT',
-    accent: 'from-cyan-400 to-blue-500',
     note: 'Client applications delivered during a frontend development internship.',
   },
 ];
@@ -100,7 +97,6 @@ export interface TsmModule {
   id: string;
   name: string;
   icon: string;
-  accent: string;
 }
 
 /**
@@ -108,42 +104,12 @@ export interface TsmModule {
  * Internal screens, module counts and implementation details are not exposed.
  */
 export const tsmModules: TsmModule[] = [
-  {
-    id: 'student-management',
-    name: 'Student Management',
-    icon: 'users',
-    accent: 'from-cyan-400 to-blue-500',
-  },
-  {
-    id: 'student-attendance',
-    name: 'Student Attendance',
-    icon: 'calendar-check',
-    accent: 'from-violet-500 to-fuchsia-500',
-  },
-  {
-    id: 'inventory',
-    name: 'Inventory',
-    icon: 'boxes',
-    accent: 'from-amber-400 to-orange-500',
-  },
-  {
-    id: 'fee-management',
-    name: 'Fee Management',
-    icon: 'receipt',
-    accent: 'from-rose-400 to-pink-500',
-  },
-  {
-    id: 'cafeteria',
-    name: 'Cafeteria',
-    icon: 'utensils',
-    accent: 'from-emerald-400 to-teal-500',
-  },
-  {
-    id: 'grievance',
-    name: 'Grievance',
-    icon: 'message',
-    accent: 'from-blue-400 to-indigo-500',
-  },
+  { id: 'student-management', name: 'Student Management', icon: 'users' },
+  { id: 'student-attendance', name: 'Student Attendance', icon: 'calendar-check' },
+  { id: 'inventory', name: 'Inventory', icon: 'boxes' },
+  { id: 'fee-management', name: 'Fee Management', icon: 'receipt' },
+  { id: 'cafeteria', name: 'Cafeteria', icon: 'utensils' },
+  { id: 'grievance', name: 'Grievance', icon: 'message' },
 ];
 
 /** Related TSM projects named in the verified professional experience. */

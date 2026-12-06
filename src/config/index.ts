@@ -1,5 +1,6 @@
 export * from '@/config/social.config';
 export * from '@/config/personal.config';
+export * from '@/config/routes.config';
 export * from '@/config/navigation.config';
 export * from '@/config/experience.config';
 export * from '@/config/education.config';
@@ -8,3 +9,4 @@ export * from '@/config/skills.config';
 export * from '@/config/strengths.config';
 export * from '@/config/site.config';
 export * from '@/config/theme.config';
+export * from '@/config/content.config';

@@ -1,4 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost';
@@ -6,6 +7,7 @@ type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps {
   children: ReactNode;
+  to?: string;
   href?: string;
   onClick?: (event: MouseEvent<HTMLElement>) => void;
   variant?: ButtonVariant;
@@ -24,20 +26,21 @@ export interface ButtonProps {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'border border-on-image/15 bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 text-on-image shadow-[0_10px_40px_-12px_rgba(139,92,246,0.8)] hover:brightness-110 hover:shadow-[0_14px_50px_-12px_rgba(139,92,246,0.95)]',
+    'border border-accent bg-accent text-accent-contrast shadow-soft hover:-translate-y-0.5 hover:bg-accent-strong hover:shadow-lift',
   secondary:
-    'border border-foreground/12 bg-foreground/[0.045] text-foreground backdrop-blur-xl hover:border-foreground/20 hover:bg-foreground/[0.08]',
+    'border border-line/15 bg-foreground/[0.02] text-foreground hover:-translate-y-0.5 hover:border-line/30 hover:bg-foreground/[0.05]',
   ghost: 'text-secondary hover:text-foreground',
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'h-9 px-4 text-xs',
+  sm: 'h-10 px-4 text-[12px]',
   md: 'h-11 px-5 text-[13px]',
   lg: 'h-12 px-6 text-sm',
 };
 
 export function Button({
   children,
+  to,
   href,
   onClick,
   variant = 'primary',
@@ -54,7 +57,7 @@ export function Button({
   title,
 }: ButtonProps) {
   const classes = cn(
-    'group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full font-medium tracking-[-0.01em] transition-all duration-300 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50',
+    'group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium tracking-[-0.01em] transition-all duration-300 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
     variants[variant],
     sizes[size],
     className,
@@ -65,14 +68,32 @@ export function Button({
       {icon && iconPosition === 'left' ? (
         <span className="shrink-0 transition-transform duration-300 group-hover:-translate-x-0.5">{icon}</span>
       ) : null}
-      <span className="relative">{children}</span>
+      <span>{children}</span>
       {icon && iconPosition === 'right' ? (
         <span className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5">{icon}</span>
       ) : null}
     </>
   );
 
+  if (to) {
+    return (
+      <Link
+        to={to}
+        onClick={onClick}
+        className={classes}
+        data-cursor="hover"
+        aria-label={ariaLabel}
+        title={title}
+      >
+        {content}
+      </Link>
+    );
+  }
+
   if (href) {
+    const isExternal = /^https?:\/\//.test(href);
+    const resolvedTarget = target ?? (isExternal ? '_blank' : undefined);
+
     return (
       <a
         href={href}
@@ -80,8 +101,8 @@ export function Button({
         className={classes}
         data-cursor="hover"
         download={download}
-        target={target}
-        rel={rel ?? (target === '_blank' ? 'noreferrer noopener' : undefined)}
+        target={resolvedTarget}
+        rel={rel ?? (resolvedTarget === '_blank' ? 'noopener noreferrer' : undefined)}
         aria-label={ariaLabel}
         title={title}
       >

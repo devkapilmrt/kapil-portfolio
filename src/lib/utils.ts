@@ -14,18 +14,21 @@ export function isTouchDevice(): boolean {
   return window.matchMedia('(pointer: coarse)').matches || !window.matchMedia('(pointer: fine)').matches;
 }
 
-export function scrollToSection(id: string): void {
+/** Scrolls to an in-page element with the shared reduced-motion behaviour. */
+export function scrollToSection(id: string): boolean {
   const element = document.getElementById(id);
-  if (!element) return;
+  if (!element) return false;
 
   element.scrollIntoView({
     behavior: prefersReducedMotion() ? 'auto' : 'smooth',
     block: 'start',
   });
 
-  if (window.history.replaceState) {
-    window.history.replaceState(null, '', `#${id}`);
-  }
+  return true;
+}
+
+export function scrollToTop(): void {
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
 
 export async function copyText(text: string): Promise<boolean> {

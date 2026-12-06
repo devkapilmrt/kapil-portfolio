@@ -8,25 +8,20 @@ interface MagneticProps {
   strength?: number;
 }
 
-/**
- * Gently pulls its child toward the pointer. Pointer-only; disabled for touch
- * and reduced-motion users so buttons stay perfectly predictable.
- */
-export function Magnetic({ children, className, strength = 0.22 }: MagneticProps) {
+/** Subtle pointer attraction for primary actions; pointer-fine only. */
+export function Magnetic({ children, className, strength = 0.18 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 220, damping: 18, mass: 0.25 });
-  const springY = useSpring(y, { stiffness: 220, damping: 18, mass: 0.25 });
+  const springX = useSpring(x, { stiffness: 220, damping: 22, mass: 0.3 });
+  const springY = useSpring(y, { stiffness: 220, damping: 22, mass: 0.3 });
 
   const handleMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (reduce || event.pointerType !== 'mouse' || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const offsetX = event.clientX - (rect.left + rect.width / 2);
-    const offsetY = event.clientY - (rect.top + rect.height / 2);
-    x.set(offsetX * strength);
-    y.set(offsetY * strength);
+    x.set((event.clientX - (rect.left + rect.width / 2)) * strength);
+    y.set((event.clientY - (rect.top + rect.height / 2)) * strength);
   };
 
   const reset = () => {
@@ -35,7 +30,12 @@ export function Magnetic({ children, className, strength = 0.22 }: MagneticProps
   };
 
   return (
-    <div ref={ref} className={cn('inline-flex', className)} onPointerMove={handleMove} onPointerLeave={reset}>
+    <div
+      ref={ref}
+      className={cn('inline-flex', className)}
+      onPointerMove={handleMove}
+      onPointerLeave={reset}
+    >
       <motion.div style={{ x: springX, y: springY }} className="inline-flex">
         {children}
       </motion.div>

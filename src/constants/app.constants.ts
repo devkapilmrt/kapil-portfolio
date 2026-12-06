@@ -2,10 +2,11 @@
 export const APP = {
   introStorageKey: 'kk-portfolio-intro-seen',
   commandPaletteShortcut: 'k',
-  loaderDurationMs: 1450,
-  loaderReducedMotionDurationMs: 450,
+  loaderDurationMs: 1150,
+  loaderReducedMotionDurationMs: 320,
   copyFeedbackDurationMs: 2000,
-  sectionScrollDelayMs: 220,
+  sectionScrollRetryMs: 60,
+  sectionScrollRetries: 14,
 } as const;
 
 export const BREAKPOINTS = {
@@ -29,5 +30,5 @@ export const Z_INDEX = {
 export const DURATIONS = {
   fast: 150,
   base: 300,
-  slow: 500,
+  slow: 600,
 } as const;

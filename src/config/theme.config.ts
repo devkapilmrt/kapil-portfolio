@@ -26,7 +26,7 @@ export const themeConfig: ThemeConfig = {
     dark: 'Switch to light theme',
   },
   metaThemeColor: {
-    light: '#f6f7fb',
-    dark: '#040407',
+    light: '#fafaf8',
+    dark: '#0a0a0c',
   },
 };

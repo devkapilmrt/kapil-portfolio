@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
-import { isTouchDevice } from '@/lib/utils';
+import { cn, isTouchDevice } from '@/lib/utils';
 
 export function CustomCursor() {
   const reduce = useReducedMotion();
@@ -12,8 +12,8 @@ export function CustomCursor() {
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const ringX = useSpring(x, { stiffness: 380, damping: 32, mass: 0.3 });
-  const ringY = useSpring(y, { stiffness: 380, damping: 32, mass: 0.3 });
+  const ringX = useSpring(x, { stiffness: 360, damping: 30, mass: 0.3 });
+  const ringY = useSpring(y, { stiffness: 360, damping: 30, mass: 0.3 });
 
   useEffect(() => {
     if (isTouchDevice() || reduce) return;
@@ -27,8 +27,11 @@ export function CustomCursor() {
       setVisible(true);
 
       const target = event.target as HTMLElement | null;
-      const interactive = target?.closest('a, button, [role="button"], [data-cursor="hover"], input, textarea, select');
+      const interactive = target?.closest(
+        'a, button, [role="button"], [data-cursor="hover"], input, textarea, select',
+      );
       const labeled = target?.closest<HTMLElement>('[data-cursor-label]');
+
       setHovering(Boolean(interactive));
       setLabel(labeled?.dataset.cursorLabel ?? '');
     };
@@ -56,34 +59,44 @@ export function CustomCursor() {
 
   if (!enabled) return null;
 
-  const ringSize = label ? 72 : hovering ? 50 : 34;
+  const ringSize = label ? 76 : hovering ? 46 : 32;
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[120] hidden [@media(pointer:fine)]:block">
       <motion.div className="absolute left-0 top-0" style={{ x, y }} animate={{ opacity: visible ? 1 : 0 }}>
-        <div className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]" />
+        <div
+          className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{ backgroundColor: 'var(--cursor-dot)' }}
+        />
       </motion.div>
 
-      <motion.div className="absolute left-0 top-0" style={{ x: ringX, y: ringY }} animate={{ opacity: visible ? 1 : 0 }}>
+      <motion.div
+        className="absolute left-0 top-0"
+        style={{ x: ringX, y: ringY }}
+        animate={{ opacity: visible ? 1 : 0 }}
+      >
         <motion.div
           animate={{
             width: ringSize,
             height: ringSize,
-            scale: pressed ? 0.82 : 1,
-            backgroundColor: label ? 'rgba(10,10,20,0.78)' : 'rgba(139,92,246,0.055)',
-            borderColor: label ? 'rgba(196,181,253,0.7)' : 'rgba(167,139,250,0.45)',
+            scale: pressed ? 0.85 : 1,
           }}
           transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-          className="-translate-x-1/2 -translate-y-1/2 rounded-full border backdrop-blur-[2px]"
+          className={cn(
+            'flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border backdrop-blur-[2px] transition-colors duration-200',
+          )}
+          style={{
+            backgroundColor: label ? 'var(--cursor-label-bg)' : 'var(--cursor-ring-bg)',
+            borderColor: label ? 'var(--cursor-label-border)' : 'var(--cursor-ring-border)',
+          }}
         >
-          <div className="flex h-full w-full items-center justify-center">
-            <motion.span
-              animate={{ opacity: label ? 1 : 0 }}
-              className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-violet-100"
-            >
-              {label}
-            </motion.span>
-          </div>
+          <motion.span
+            animate={{ opacity: label ? 1 : 0 }}
+            className="px-2 text-center font-mono text-[9px] font-medium uppercase tracking-[0.14em]"
+            style={{ color: 'var(--cursor-label-text)' }}
+          >
+            {label}
+          </motion.span>
         </motion.div>
       </motion.div>
     </div>
