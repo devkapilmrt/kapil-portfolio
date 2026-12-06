@@ -26,9 +26,9 @@ export interface ButtonProps {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'border border-accent bg-accent text-accent-contrast shadow-soft hover:-translate-y-0.5 hover:bg-accent-strong hover:shadow-lift',
+    'border border-accent bg-accent text-accent-contrast shadow-soft hover:-translate-y-0.5 hover:bg-accent-strong hover:shadow-glow',
   secondary:
-    'border border-line/15 bg-foreground/[0.02] text-foreground hover:-translate-y-0.5 hover:border-line/30 hover:bg-foreground/[0.05]',
+    'border border-line/15 bg-foreground/[0.02] text-foreground hover:-translate-y-0.5 hover:border-accent/30 hover:bg-foreground/[0.05] hover:shadow-lift',
   ghost: 'text-secondary hover:text-foreground',
 };
 

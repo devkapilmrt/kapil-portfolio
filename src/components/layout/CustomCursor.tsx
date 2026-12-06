@@ -1,19 +1,54 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
-import { cn, isTouchDevice } from '@/lib/utils';
+import { isTouchDevice } from '@/lib/utils';
+
+const INTERACTIVE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  '[role="button"]',
+  '[data-cursor="hover"]',
+  'summary',
+  'label',
+  '[tabindex]:not([tabindex="-1"])',
+].join(',');
+
+const TEXT_FIELD_SELECTOR =
+  'input, textarea, select, [contenteditable="true"], [contenteditable=""]';
+
+function getPointerState(target: EventTarget | null) {
+  if (!(target instanceof Element)) {
+    return { hovering: false, label: '', native: false };
+  }
+
+  if (target.closest(TEXT_FIELD_SELECTOR)) {
+    return { hovering: false, label: '', native: true };
+  }
+
+  const labeled = target.closest<HTMLElement>('[data-cursor-label]');
+  const interactive = target.closest(INTERACTIVE_SELECTOR);
+
+  return {
+    hovering: Boolean(interactive || labeled),
+    label: labeled?.dataset.cursorLabel?.trim() ?? '',
+    native: false,
+  };
+}
 
 export function CustomCursor() {
   const reduce = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [label, setLabel] = useState('');
+  const [native, setNative] = useState(false);
   const [pressed, setPressed] = useState(false);
   const [visible, setVisible] = useState(false);
 
+  const stateRef = useRef({ hovering: false, label: '', native: false });
+
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const ringX = useSpring(x, { stiffness: 360, damping: 30, mass: 0.3 });
-  const ringY = useSpring(y, { stiffness: 360, damping: 30, mass: 0.3 });
+  const ringX = useSpring(x, { stiffness: 380, damping: 32, mass: 0.28 });
+  const ringY = useSpring(y, { stiffness: 380, damping: 32, mass: 0.28 });
 
   useEffect(() => {
     if (isTouchDevice() || reduce) return;
@@ -26,14 +61,23 @@ export function CustomCursor() {
       y.set(event.clientY);
       setVisible(true);
 
-      const target = event.target as HTMLElement | null;
-      const interactive = target?.closest(
-        'a, button, [role="button"], [data-cursor="hover"], input, textarea, select',
-      );
-      const labeled = target?.closest<HTMLElement>('[data-cursor-label]');
+      const next = getPointerState(event.target);
+      const previous = stateRef.current;
 
-      setHovering(Boolean(interactive));
-      setLabel(labeled?.dataset.cursorLabel ?? '');
+      if (next.hovering !== previous.hovering) {
+        previous.hovering = next.hovering;
+        setHovering(next.hovering);
+      }
+
+      if (next.label !== previous.label) {
+        previous.label = next.label;
+        setLabel(next.label);
+      }
+
+      if (next.native !== previous.native) {
+        previous.native = next.native;
+        setNative(next.native);
+      }
     };
 
     const onDown = () => setPressed(true);
@@ -44,6 +88,7 @@ export function CustomCursor() {
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown);
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('blur', onLeave);
     document.documentElement.addEventListener('mouseleave', onLeave);
     document.documentElement.addEventListener('mouseenter', onEnter);
 
@@ -52,6 +97,7 @@ export function CustomCursor() {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('blur', onLeave);
       document.documentElement.removeEventListener('mouseleave', onLeave);
       document.documentElement.removeEventListener('mouseenter', onEnter);
     };
@@ -59,11 +105,20 @@ export function CustomCursor() {
 
   if (!enabled) return null;
 
-  const ringSize = label ? 76 : hovering ? 46 : 32;
+  const ringSize = label ? 72 : hovering ? 44 : 30;
+  const cursorVisible = visible && !native;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[120] hidden [@media(pointer:fine)]:block">
-      <motion.div className="absolute left-0 top-0" style={{ x, y }} animate={{ opacity: visible ? 1 : 0 }}>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[300] hidden [@media(pointer:fine)]:block"
+    >
+      <motion.div
+        className="absolute left-0 top-0"
+        style={{ x, y }}
+        animate={{ opacity: cursorVisible ? 1 : 0 }}
+        transition={{ duration: 0.16 }}
+      >
         <div
           className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{ backgroundColor: 'var(--cursor-dot)' }}
@@ -73,18 +128,17 @@ export function CustomCursor() {
       <motion.div
         className="absolute left-0 top-0"
         style={{ x: ringX, y: ringY }}
-        animate={{ opacity: visible ? 1 : 0 }}
+        animate={{ opacity: cursorVisible ? 1 : 0 }}
+        transition={{ duration: 0.16 }}
       >
         <motion.div
           animate={{
             width: ringSize,
             height: ringSize,
-            scale: pressed ? 0.85 : 1,
+            scale: pressed ? 0.86 : 1,
           }}
-          transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-          className={cn(
-            'flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border backdrop-blur-[2px] transition-colors duration-200',
-          )}
+          transition={{ type: 'spring', stiffness: 460, damping: 32 }}
+          className="flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border backdrop-blur-[2px] transition-colors duration-200"
           style={{
             backgroundColor: label ? 'var(--cursor-label-bg)' : 'var(--cursor-ring-bg)',
             borderColor: label ? 'var(--cursor-label-border)' : 'var(--cursor-ring-border)',

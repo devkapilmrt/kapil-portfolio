@@ -1,14 +1,28 @@
-﻿import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { FileDown, Github, Globe, Linkedin, Menu, Search, X } from 'lucide-react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { personalInfo, primaryNavigation, routePaths } from '@/config';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
-import { useFocusTrap } from '@/hooks/useFocusTrap';
-import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { cn, scrollToTop } from '@/lib/utils';
-import { EASE } from '@/animations/variants';
+﻿import { EASE } from "@/animations/variants";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { personalInfo, primaryNavigation, routePaths } from "@/config";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
+import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { cn, scrollToTop } from "@/lib/utils";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  FileDown,
+  Github,
+  Globe,
+  Linkedin,
+  Menu,
+  Search,
+  X,
+} from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
 interface NavbarProps {
   onOpenPalette: () => void;
@@ -19,7 +33,7 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
@@ -39,11 +53,11 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
     };
 
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -60,10 +74,10 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
           transition={{ duration: 0.65, ease: EASE, delay: 0.05 }}
           aria-label="Primary navigation"
           className={cn(
-            'mx-auto w-full max-w-nav rounded-full border px-2.5 transition-all duration-500 sm:px-3',
+            "mx-auto w-full max-w-nav rounded-full border px-2.5 transition-all duration-500 sm:px-3",
             scrolled
-              ? 'border-line/12 bg-background/78 shadow-soft backdrop-blur-xl'
-              : 'border-transparent bg-transparent',
+              ? "border-line/12 bg-background/78 shadow-soft backdrop-blur-xl"
+              : "border-transparent bg-transparent",
           )}
         >
           <div className="flex h-14 items-center justify-between gap-2">
@@ -88,7 +102,10 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
               </span>
             </Link>
 
-            <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Pages">
+            <nav
+              className="hidden items-center gap-0.5 lg:flex"
+              aria-label="Pages"
+            >
               {primaryNavigation.map((item) => (
                 <NavLink
                   key={item.path}
@@ -96,8 +113,10 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
                   end={item.path === routePaths.home}
                   className={({ isActive }) =>
                     cn(
-                      'relative rounded-full px-3.5 py-2 text-[12.5px] font-medium transition-colors duration-300',
-                      isActive ? 'text-foreground' : 'text-muted hover:text-foreground',
+                      "relative rounded-full px-3.5 py-2 text-[12.5px] font-medium transition-colors duration-300",
+                      isActive
+                        ? "text-foreground"
+                        : "text-muted hover:text-foreground",
                     )
                   }
                 >
@@ -107,11 +126,17 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
                         <motion.span
                           layoutId="nav-active-pill"
                           className="absolute inset-0 rounded-full border border-line/10 bg-foreground/[0.05]"
-                          transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 34,
+                          }}
                         />
                       ) : null}
                       <span className="relative flex items-center gap-1.5">
-                        {isActive ? <span className="h-1 w-1 rounded-full bg-accent" /> : null}
+                        {isActive ? (
+                          <span className="h-1 w-1 rounded-full bg-accent" />
+                        ) : null}
                         {item.label}
                       </span>
                     </>
@@ -142,7 +167,10 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
                 className="hidden h-10 items-center gap-2 rounded-full border border-line/12 px-3.5 text-[12px] font-medium text-foreground transition-colors duration-300 hover:border-line/25 hover:bg-foreground/[0.04] md:flex"
                 aria-label="Download resume PDF"
               >
-                <FileDown size={13} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
+                <FileDown
+                  size={13}
+                  className="transition-transform duration-300 group-hover:-translate-y-0.5"
+                />
                 Resume
               </a>
 
@@ -150,7 +178,7 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
                 className="grid h-10 w-10 place-items-center rounded-full border border-line/12 text-muted transition-colors duration-300 hover:border-line/25 hover:text-foreground lg:hidden"
-                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
               >
@@ -184,9 +212,9 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
               aria-modal="true"
               aria-label="Site navigation"
               tabIndex={-1}
-              initial={{ x: '100%' }}
+              initial={{ x: "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
+              exit={{ x: "100%" }}
               transition={{ duration: 0.4, ease: EASE }}
               className="absolute inset-y-0 right-0 flex h-full w-full max-w-md flex-col border-l border-line/10 bg-background px-6 pb-7 pt-5 sm:px-8"
             >
@@ -195,7 +223,9 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
                   <span className="grid h-9 w-9 place-items-center rounded-full border border-line/12 font-display text-[12px] text-foreground">
                     {personalInfo.initials}
                   </span>
-                  <span className="font-display text-sm font-medium text-foreground">{personalInfo.name}</span>
+                  <span className="font-display text-sm font-medium text-foreground">
+                    {personalInfo.name}
+                  </span>
                 </span>
                 <div className="flex items-center gap-2">
                   <ThemeToggle />
@@ -218,14 +248,20 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
                       key={item.path}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.06 + index * 0.04, duration: 0.35, ease: EASE }}
+                      transition={{
+                        delay: 0.06 + index * 0.04,
+                        duration: 0.35,
+                        ease: EASE,
+                      }}
                     >
                       <Link
                         to={item.path}
                         onClick={closeMenu}
                         className={cn(
-                          'flex items-baseline justify-between border-b border-line/10 py-4 transition-colors',
-                          active ? 'text-foreground' : 'text-muted hover:text-foreground',
+                          "flex items-baseline justify-between border-b border-line/10 py-4 transition-colors",
+                          active
+                            ? "text-foreground"
+                            : "text-muted hover:text-foreground",
                         )}
                       >
                         <span className="flex items-baseline gap-4">
@@ -236,7 +272,9 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
                             {item.label}
                           </span>
                         </span>
-                        {active ? <span className="h-1.5 w-1.5 rounded-full bg-accent" /> : null}
+                        {active ? (
+                          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                        ) : null}
                       </Link>
                     </motion.div>
                   );
@@ -255,10 +293,14 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
 
                 <div className="flex items-center justify-center gap-2.5">
                   {personalInfo.socials.map((social) => (
-                    <SocialButton key={social.id} href={social.url} label={social.label}>
-                      {social.id === 'github' ? (
+                    <SocialButton
+                      key={social.id}
+                      href={social.url}
+                      label={social.label}
+                    >
+                      {social.id === "github" ? (
                         <Github size={15} />
-                      ) : social.id === 'linkedin' ? (
+                      ) : social.id === "linkedin" ? (
                         <Linkedin size={15} />
                       ) : (
                         <Globe size={15} />
@@ -279,7 +321,15 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
   );
 }
 
-function SocialButton({ href, label, children }: { href: string; label: string; children: ReactNode }) {
+function SocialButton({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: ReactNode;
+}) {
   return (
     <a
       href={href}

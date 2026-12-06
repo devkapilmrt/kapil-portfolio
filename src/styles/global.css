@@ -228,18 +228,6 @@
   .accent-wash {
     background-color: var(--accent-wash);
   }
-
-  .card-hover {
-    transition:
-      background-color var(--duration-base) var(--ease-out),
-      border-color var(--duration-base) var(--ease-out),
-      transform var(--duration-base) var(--ease-out);
-  }
-
-  .card-hover:hover {
-    background-color: var(--card-hover);
-    border-color: rgb(var(--color-line) / 0.2);
-  }
 }
 
 @layer utilities {
@@ -253,6 +241,66 @@
 
   .border-hairline {
     border-color: rgb(var(--color-line) / 0.12);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Interactive surfaces                                               */
+/* ------------------------------------------------------------------ */
+.card-hover {
+  position: relative;
+  isolation: isolate;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.card-hover::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--color-accent) / 0.6),
+    transparent
+  );
+  opacity: 0;
+  transform: scaleX(0.45);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.card-hover:hover {
+  background-color: var(--card-hover);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--color-accent) / 0.16),
+    0 22px 46px -38px rgb(0 0 0 / 0.85);
+}
+
+.card-hover:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hover,
+  .card-hover::before {
+    transition: none;
+  }
+
+  .card-lift:hover {
+    transform: none;
   }
 }
 

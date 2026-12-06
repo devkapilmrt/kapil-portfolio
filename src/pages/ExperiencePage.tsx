@@ -19,7 +19,7 @@ export default function ExperiencePage() {
         aside={
           <div className="text-left lg:text-right">
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-subtle">Roles</p>
-            <p className="mt-1 text-[13px] text-secondary">02 · 2025 — Present</p>
+            <p className="mt-1 text-[13px] text-secondary">02 roles · 2025 — Present</p>
             <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.18em] text-subtle">Base</p>
             <p className="mt-1 text-[13px] text-secondary">Noida, India</p>
           </div>
